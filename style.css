@@ -1,0 +1,173 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+:root{
+    --primary-color: black;
+     --primary-dark: rgb(97, 56, 56);
+     --bg-dark: yellow;
+     --text-light: pink;
+     --text-gray: red;
+     --card-bg: blue;
+     --input-bg: purple;
+     --border-radius: beige;
+}
+
+body{
+    background: linear-gradient(45deg, var(--primary-dark), var(--text-light));
+    color: aqua;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.container{
+    width: 100%;
+    max-width: 800px;
+}
+
+.form-container{
+    background-color: rgb(133, 82, 82);
+    border-radius: var(--primary-color);
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+h1{
+    color: whitesmoke;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+p{
+    margin-bottom: 30px;
+    color: black;
+}
+
+.input-group{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+.input-field{
+    position: relative;
+}
+.message-field{
+    position: relative;
+}
+.input-field i,
+.message-field i{
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: black;
+    font-size: 1.1rem;
+}
+
+.message-field i{
+    top: 25px;
+}
+
+input,
+textarea{
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    background-color: rgb(227, 220, 221);
+    border: 2px solid transparent;
+    border-radius: var(--primary-dark);
+    color: rgb(176, 68, 86);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+textarea{
+    height: 150px;
+    resize: none;
+    margin-bottom: 25px;
+}
+input:focus,
+textarea:focus {
+    border-color: rgb(164, 164, 217);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+input::placeholder,
+textarea::placeholder{
+    color: green;
+}
+button{
+    background-color: rgb(235, 221, 221);
+    color: black;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--card-bg);
+    padding: 16px 30px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+button:hover{
+    background-color: rgb(135, 60, 87);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgb(36, 35, 35);
+}
+button:active{
+    transform: translateY(0);
+}
+
+.btn-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.contact-info{
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgb(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.info-item{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.info-item i{
+    color: black;
+    font-size: 1.2rem;
+    width: 20px;  
+}
+.info-item span{
+    color: whitesmoke;
+}
+@media (max-width: 600px) {
+    .form-container {
+        padding: 25px;
+    }
+
+    h1{
+        font-size: 1.8rem;
+    }
+    .input-group{
+        grid-template-columns: 1fr;
+    }
+}
